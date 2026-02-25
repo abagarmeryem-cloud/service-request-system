@@ -1,0 +1,70 @@
+
+
+### Create User
+POST http://localhost:8082/API/users
+Content-Type: application/json
+
+{
+    "name": "NADA",
+    "email": "NADDA@test.com",
+    "requests": [
+    {
+      "title": "Computer not working",
+      "description": "PC does not start"
+    }
+  ]
+}
+
+### Get All Users
+GET http://localhost:8082/API/users
+
+### Get User By ID
+GET http://localhost:8082/API/users/2
+
+### Delete user By ID
+DELETE http://localhost:8082/API/users/2
+### Create Service Request
+POST http://localhost:8082/api/requests?statusId=1&categorieId=1
+Content-Type: application/json
+
+{
+  "title": "Computer not working",
+  "description": "My PC does not start",
+  "user": {
+    "id": 1
+  }
+}
+
+GET http://localhost:8082/api/requests
+
+### Get Service Request By ID
+GET http://localhost:8082/api/requests/1
+
+### Update Service Request
+PUT http://localhost:8082/api/requests/1
+Content-Type: application/json
+
+{
+  "title": "Computer totally broken",
+  "description": "Black screen",
+  "status": {
+    "id": 1
+  }
+}
+
+### Delete Service Request
+DELETE http://localhost:8082/api/requests/1
+
+
+### Get Requests By Status Name
+GET http://localhost:8082/api/requests/status?statusName=COMPLETED
+
+### Get Requests By Category Name
+GET http://localhost:8082/api/requests/categorie?categorieNom=IT
+
+
+
+### Process a Service Request
+POST http://localhost:8082/api/requests/1/process
+
+
